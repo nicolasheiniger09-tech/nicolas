@@ -1,0 +1,15 @@
+{
+  "name": "webdesign-ki",
+  "version": "1.0.0",
+  "description": "KI-Webdesign-Berater mit Entwurf und Offerte",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  },
+  "type": "module"
+}
