@@ -1,0 +1,34 @@
+# Render Blueprint: stellt die Webdesign-KI online.
+# Render → New → Blueprint → dieses Repository wählen.
+services:
+  - type: web
+    name: webdesign-ki
+    runtime: node
+    rootDir: webdesign-ki
+    plan: starter            # bezahlter Plan, nötig für den dauerhaften Speicher
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/info
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: ANTHROPIC_API_KEY
+        sync: false          # beim Einrichten eingeben
+      - key: ADMIN_PASSWORT
+        sync: false
+      - key: FIRMA_NAME
+        sync: false
+      - key: FIRMA_INHABER
+        sync: false
+      - key: FIRMA_STRASSE
+        sync: false
+      - key: FIRMA_ORT
+        sync: false
+      - key: FIRMA_EMAIL
+        sync: false
+      - key: FIRMA_TELEFON
+        sync: false
+    disk:
+      name: daten
+      mountPath: /var/data   # Entwürfe und Offerten bleiben bei Neustarts erhalten
+      sizeGB: 1

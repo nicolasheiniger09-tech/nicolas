@@ -8,7 +8,7 @@ import { config } from "./config.mjs";
 import { berechne, chf, offerteHtml } from "./offerte.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const DATA = path.join(here, "data");
+const DATA = process.env.DATA_DIR || path.join(here, "data");
 const SITES = path.join(DATA, "webseiten");
 const OFFERS = path.join(DATA, "offerten");
 await fs.mkdir(SITES, { recursive: true });
